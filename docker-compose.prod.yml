@@ -1,0 +1,23 @@
+services:
+  web:
+    ports:
+      - "127.0.0.1:8000:8000"   # только локально (Nginx — точка входа)
+    volumes:
+      - staticfiles:/app/staticfiles
+      - media:/app/media
+
+  nginx:
+    build: ./nginx
+    ports:
+      - "80:80"
+    volumes:
+      - staticfiles:/app/staticfiles   # общий volume со статикой
+      - media:/app/media
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  staticfiles:
+  media:
