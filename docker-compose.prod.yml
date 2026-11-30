@@ -1,9 +1,24 @@
 services:
-  web:
-    ports:
-      - "127.0.0.1:8000:8000"   # только локально (Nginx — точка входа)
+  init:
+    build: .
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             python manage.py collectstatic --noinput --clear"
     volumes:
       - staticfiles:/app/staticfiles
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  web:
+    ports: !override
+      - "127.0.0.1:8000:8000"   # только локально (Nginx — точка входа)
+    volumes:
+      - staticfiles:/app/staticfiles:ro # web - only read
       - media:/app/media
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/')"]
@@ -11,6 +26,12 @@ services:
       timeout: 3s
       retries: 10
       start_period: 20s
+    depends_on:
+      db:
+        condition: service_healthy
+      init:
+        condition: service_completed_successfully   # ждём успешного завершения init
+    restart: unless-stopped
 
   nginx:
     build: ./nginx
