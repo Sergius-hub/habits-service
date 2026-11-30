@@ -130,6 +130,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = "/media/" # URL-префикс, по которому файлы доступны в браузере
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media') # абсолютный путь к папке, куда Django будет сохранять файлы
 
