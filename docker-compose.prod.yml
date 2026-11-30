@@ -5,14 +5,20 @@ services:
     volumes:
       - staticfiles:/app/staticfiles
       - media:/app/media
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 20s
 
   nginx:
     build: ./nginx
     ports:
       - "80:80"
     volumes:
-      - staticfiles:/app/staticfiles   # общий volume со статикой
-      - media:/app/media
+      - staticfiles:/app/staticfiles:ro   # общий volume со статикой
+      - media:/app/media:ro
     depends_on:
       web:
         condition: service_healthy
