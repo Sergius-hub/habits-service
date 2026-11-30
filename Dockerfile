@@ -27,15 +27,21 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
 WORKDIR /app
 
 COPY --from=builder /wheels /wheels
 RUN pip install --no-cache-dir /wheels/* && rm -rf /wheels
 
-COPY . .
+COPY --chown=1001:1001 . .
 
 # Создаём non-root пользователя и передаём ему права на /app
-RUN useradd -m -u 1001 appuser && chown -R appuser:appuser /app
+RUN useradd -m -u 1001 appuser  \
+    && mkdir -p /app/staticfiles /app/media \
+    && chown -R 1001:1001 /app/staticfiles /app/media
+
 USER appuser
 
 # Пробрасываем порт, который будет использовать Django
