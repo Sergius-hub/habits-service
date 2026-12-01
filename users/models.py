@@ -1,6 +1,7 @@
 from django.contrib.auth.models import AbstractUser, BaseUserManager
 from django.db import models
 
+
 class UserManager(BaseUserManager):
     """Кастомный менеджер для модели User"""
 
@@ -26,19 +27,20 @@ class UserManager(BaseUserManager):
 
     def create_superuser(self, email, password=None, **extra_fields):
         """Создание суперпользователя"""
-        extra_fields.setdefault('is_staff', True)
-        extra_fields.setdefault('is_superuser', True)
-        extra_fields.setdefault('is_active', True)
+        extra_fields.setdefault("is_staff", True)
+        extra_fields.setdefault("is_superuser", True)
+        extra_fields.setdefault("is_active", True)
 
-        if extra_fields.get('is_staff') is not True:
-            raise ValueError('Суперпользователь должен иметь is_staff=True')
-        if extra_fields.get('is_superuser') is not True:
-            raise ValueError('Суперпользователь должен иметь is_superuser=True')
+        if extra_fields.get("is_staff") is not True:
+            raise ValueError("Суперпользователь должен иметь is_staff=True")
+        if extra_fields.get("is_superuser") is not True:
+            raise ValueError("Суперпользователь должен иметь is_superuser=True")
 
         return self.create_user(email=email, password=password, **extra_fields)
 
+
 class User(AbstractUser):
-    """ Кастомная модель пользователя """
+    """Кастомная модель пользователя"""
 
     username = None
 
@@ -77,7 +79,7 @@ class User(AbstractUser):
     objects = UserManager()
 
     # Авторизация через email
-    USERNAME_FIELD = 'email'
+    USERNAME_FIELD = "email"
 
     # Обязательное поле для регистрации админа (createsuperuser)
     REQUIRED_FIELDS = []
