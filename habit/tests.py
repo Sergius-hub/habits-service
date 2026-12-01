@@ -38,7 +38,6 @@ class HabitTestCase(APITestCase):
     def test_habit_detail_get(self):
         url = reverse("habit:habit-detail", kwargs={"pk": self.habit1.pk})
         response = self.client.get(url)
-        data = response.json()
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
     def test_habit_detail_patch(self):
