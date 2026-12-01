@@ -18,7 +18,7 @@ services:
     ports: !override
       - "127.0.0.1:8000:8000"   # только локально (Nginx — точка входа)
     volumes:
-      - staticfiles:/app/staticfiles:ro # web - only read
+      - staticfiles:/app/staticfiles
       - media:/app/media
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/')"]
