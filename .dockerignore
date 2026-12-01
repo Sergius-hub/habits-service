@@ -6,3 +6,4 @@
 !manage.py
 !nginx
 !requirements.txt
+!.flake8
