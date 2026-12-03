@@ -4,12 +4,14 @@ from datetime import timedelta
 
 from django.conf import settings
 
+
 class TimeStampModel(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="Дата обновления")
 
     class Meta:
         abstract = True
+
 
 class Habit(TimeStampModel):
     """Модель привычки"""
@@ -18,58 +20,37 @@ class Habit(TimeStampModel):
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name="habits",
-        verbose_name="Пользователь"
+        verbose_name="Пользователь",
     )
 
-    place = models.CharField(
-        max_length=100,
-        verbose_name="Место"
-    )
+    place = models.CharField(max_length=100, verbose_name="Место")
 
-    time = models.TimeField(
-        default=dt_time( 9, 0 ),
-        verbose_name="Время начала действия"
-    )
+    time = models.TimeField(default=dt_time(9, 0), verbose_name="Время начала действия")
 
-    action = models.CharField(
-        max_length=100,
-        verbose_name="Действие"
-    )
+    action = models.CharField(max_length=100, verbose_name="Действие")
 
     is_pleasant = models.BooleanField(
-        default=False,
-        verbose_name="Признак приятной привычки"
+        default=False, verbose_name="Признак приятной привычки"
     )
 
     associated_habit = models.ForeignKey(
-        'self',
+        "self",
         on_delete=models.SET_NULL,
         blank=True,
         null=True,
         related_name="related_habits",
-        verbose_name="Связанная привычка"
+        verbose_name="Связанная привычка",
     )
 
-    period = models.PositiveIntegerField(
-        default=1,
-        verbose_name="Периодичность (дни)"
-    )
+    period = models.PositiveIntegerField(default=1, verbose_name="Периодичность (дни)")
 
-    reward = models.CharField(
-        max_length=100,
-        blank=True,
-        verbose_name="Вознаграждение"
-    )
+    reward = models.CharField(max_length=100, blank=True, verbose_name="Вознаграждение")
 
     time_to_action = models.DurationField(
-        default=timedelta( seconds=60 ),
-        verbose_name="Время на выполнение"
+        default=timedelta(seconds=60), verbose_name="Время на выполнение"
     )
 
-    is_published = models.BooleanField(
-        default=True,
-        verbose_name="Признак публикации"
-    )
+    is_published = models.BooleanField(default=True, verbose_name="Признак публикации")
 
     class Meta:
         verbose_name = "Привычка"

@@ -33,27 +33,24 @@ class HabitTestCase(APITestCase):
         response = self.client.get(url)
         data = response.json()
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(data.get("count"),3)
+        self.assertEqual(data.get("count"), 3)
 
     def test_habit_detail_get(self):
-        url = reverse('habit:habit-detail', kwargs={'pk': self.habit1.pk})
+        url = reverse("habit:habit-detail", kwargs={"pk": self.habit1.pk})
         response = self.client.get(url)
-        data = response.json()
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
     def test_habit_detail_patch(self):
-        url = reverse('habit:habit-detail', kwargs={'pk': self.habit1.pk})
-        response = self.client.patch(url, {"place":"test_place"})
+        url = reverse("habit:habit-detail", kwargs={"pk": self.habit1.pk})
+        response = self.client.patch(url, {"place": "test_place"})
         data = response.json()
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(data.get("place"), "test_place")
 
     def test_habit_detail_delete(self):
-        url = reverse('habit:habit-detail', kwargs={'pk': self.habit1.pk})
+        url = reverse("habit:habit-detail", kwargs={"pk": self.habit1.pk})
         response_delete = self.client.delete(url)
         response_list = self.client.get(reverse("habit:habit-list"))
         self.assertEqual(response_delete.status_code, status.HTTP_204_NO_CONTENT)
         self.assertEqual(response_list.status_code, status.HTTP_200_OK)
         self.assertEqual(response_list.json().get("count"), 2)
-
-

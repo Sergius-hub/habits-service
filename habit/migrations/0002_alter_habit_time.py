@@ -7,13 +7,15 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('habit', '0001_initial'),
+        ("habit", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='habit',
-            name='time',
-            field=models.TimeField(default=datetime.time(9, 0), verbose_name='Время начала действия'),
+            model_name="habit",
+            name="time",
+            field=models.TimeField(
+                default=datetime.time(9, 0), verbose_name="Время начала действия"
+            ),
         ),
     ]

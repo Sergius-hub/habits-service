@@ -33,5 +33,6 @@ build-backend = "poetry.core.masonry.api"
 [dependency-groups]
 lint = [
     "isort (>=9.0.2,<10.0.0)",
-    "black (>=26.10.1,<27.0.0)"
+    "black (>=26.10.1,<27.0.0)",
+    "flake8 (>=7.5.0,<8.0.0)"
 ]

@@ -19,18 +19,16 @@ load_dotenv()
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get('SECRET_KEY')
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', True)
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 
 # Application definition
 
@@ -88,11 +86,11 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.environ.get('DB_NAME', 'db_name'),
-        'USER': os.environ.get('DB_USER', 'db_user'),
-        'PASSWORD': os.environ.get('DB_PASSWORD', ''),
-        'HOST': os.environ.get('DB_HOST', 'localhost'),
-        'PORT': os.environ.get('DB_PORT', '5432'),
+        'NAME': os.environ.get('POSTGRES_DB', 'db_name'),
+        'USER': os.environ.get('POSTGRES_USER', 'db_user'),
+        'PASSWORD': os.environ.get('POSTGRES_PASSWORD', ''),
+        'HOST': os.environ.get('POSTGRES_HOST', 'localhost'),
+        'PORT': os.environ.get('POSTGRES_PORT', '5432'),
     }
 }
 
@@ -132,6 +130,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = "/media/" # URL-префикс, по которому файлы доступны в браузере
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media') # абсолютный путь к папке, куда Django будет сохранять файлы
 
@@ -169,9 +168,9 @@ REDIS_PASSWORD = os.environ.get("REDIS_PASSWORD")
 
 # Celery
 # URL-адрес брокера сообщений
-CELERY_BROKER_URL = f'redis://:{REDIS_PASSWORD}@localhost:6379/0'
+CELERY_BROKER_URL = f'redis://:{REDIS_PASSWORD}@redis:6379/1'
 # URL-адрес брокера результатов, также Redis
-CELERY_RESULT_BACKEND = f'redis://:{REDIS_PASSWORD}@localhost:6379/1'
+CELERY_RESULT_BACKEND = f'redis://:{REDIS_PASSWORD}@redis:6379/2'
 # Часовой пояс для работы Celery
 CELERY_TIMEZONE = TIME_ZONE
 # Флаг отслеживания выполнения задач
@@ -191,7 +190,7 @@ CELERY_BEAT_SCHEDULE = {
     },
 }
 
-TG_API_KEY = os.environ.get('TG_API_KEY')
+TG_API_KEY = os.environ.get('TG_API_KEY', 0)
 
 
 #CORS

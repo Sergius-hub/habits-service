@@ -4,8 +4,10 @@ from users.models import User
 from django.utils import timezone
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
+
 class UserModelSerializer(serializers.ModelSerializer):
     """Сериализатор модели User, хэширует пароль."""
+
     password = serializers.CharField(write_only=True, min_length=8)
 
     class Meta:
@@ -19,9 +21,9 @@ class UserModelSerializer(serializers.ModelSerializer):
         return User.objects.create_user(password=password, **validated_data)
 
 
-
 class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
     """Сериализатор для обновления поля last_login при логине пользователя"""
+
     def validate(self, attrs):
         data = super().validate(attrs)
 

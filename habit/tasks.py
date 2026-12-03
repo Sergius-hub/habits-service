@@ -12,15 +12,18 @@ from config.settings import TG_API_KEY
 
 logger = logging.getLogger(__name__)
 
+
 @shared_task
 def create_periodic_tasks():
     habits = Habit.objects.all()
 
     for habit in habits:
         if not habit.user.chat_id:
-            logger.warning( "Habit %s: у пользователя нет chat_id, пропускаем", habit.pk )
+            logger.warning("Habit %s: у пользователя нет chat_id, пропускаем", habit.pk)
             continue
-        if not PeriodicTask.objects.filter(name=f"Send message {habit.user.chat_id} {habit.pk}").exists():
+        if not PeriodicTask.objects.filter(
+            name=f"Send message {habit.user.chat_id} {habit.pk}"
+        ).exists():
             logger.info("Задача добавлена")
             schedule, created = IntervalSchedule.objects.get_or_create(
                 every=habit.period,
@@ -28,7 +31,7 @@ def create_periodic_tasks():
             )
             text = f"Я буду {habit.action} в {habit.time} в {habit.place}"
             start_time = timezone.make_aware(
-                datetime.combine( timezone.localdate(), habit.time ),
+                datetime.combine(timezone.localdate(), habit.time),
                 timezone.get_current_timezone(),
             )
             PeriodicTask.objects.create(
@@ -39,7 +42,10 @@ def create_periodic_tasks():
                 start_time=start_time,
             )
 
+
 @shared_task
 def send_message(text, chat_id):
     params = {"chat_id": chat_id, "text": text}
-    requests.get(f"https://api.telegram.org/bot{TG_API_KEY}/sendMessage", params=params).json()
+    requests.get(
+        f"https://api.telegram.org/bot{TG_API_KEY}/sendMessage", params=params
+    ).json()

@@ -15,14 +15,14 @@ class HabitSerializer(serializers.ModelSerializer):
             "time_to_action",
             "reward",
             "associated_habit",
-            "is_published"
+            "is_published",
         )
         read_only_fields = ("id", "user")
 
     def validate(self, data):
 
-        associated_habit = data.get( "associated_habit" )
-        reward = data.get( "reward" )
+        associated_habit = data.get("associated_habit")
+        reward = data.get("reward")
         is_pleasant = data.get("is_pleasant", False)
 
         if associated_habit and reward:
@@ -57,4 +57,3 @@ class HabitSerializer(serializers.ModelSerializer):
                 "Периодичность должна быть от 1 до 7 дней."
             )
         return value
-
